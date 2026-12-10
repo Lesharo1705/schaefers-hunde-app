@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Schäfers Hunde</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Schäfers Hunde">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23F3ECE0'/%3E%3Cpath d='M90 144C90 144 30 105 30 64C30 43 46 28 65 28C77 28 86 35 90 43C94 35 103 28 115 28C134 28 150 43 150 64C150 105 90 144 90 144Z' fill='%23111111'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23F3ECE0'/%3E%3Cpath d='M90 144C90 144 30 105 30 64C30 43 46 28 65 28C77 28 86 35 90 43C94 35 103 28 115 28C134 28 150 43 150 64C150 105 90 144 90 144Z' fill='%23111111'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --card: #1a1a1a;
+    --card-alt: #242424;
+    --fg: #F3ECE0;
+    --fg-muted: #c7bcae;
+    --border: rgba(243, 236, 224, 0.22);
+    --accent: #F3ECE0;
+    --accent-fg: #0f0f0f;
+    --danger: #d96b6b;
+  }
+  [data-theme="light"] {
+    --bg: #F3ECE0;
+    --card: #EAE0D0;
+    --card-alt: #E0D3BF;
+    --fg: #111111;
+    --fg-muted: #453f38;
+    --border: rgba(17, 17, 17, 0.2);
+    --accent: #111111;
+    --accent-fg: #F3ECE0;
+    --danger: #9e2a2b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    padding-bottom: 85px;
+    transition: background-color 0.25s, color 0.25s;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .app-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background-color: #F3ECE0;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .app-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: #111111;
+  }
+  .brand h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .brand span {
+    font-size: 0.72rem;
+    color: var(--fg-muted);
+    display: block;
+  }
+  .theme-btn {
+    background: var(--card);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .dog-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .dog-pill {
+    background: var(--card);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .dog-pill.active {
+    background: var(--accent);
+    color: var(--accent-fg);
+    border-color: var(--accent);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 520px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--fg-muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  input, select, textarea {
+    width: 100%;
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 0.92rem;
+    font-family: inherit;
+    margin-bottom: 10px;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--fg);
+  }
+  button.btn {
+    background: var(--accent);
+    color: var(--accent-fg);
+    border: 1px solid var(--accent);
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+  }
+  button.btn-outline {
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.btn-sm {
+    padding: 5px 9px;
+    font-size: 0.78rem;
+    width: auto;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stat-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+  .stat-box .val {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .stat-box .lbl {
+    font-size: 0.72rem;
+    color: var(--fg-muted);
+  }
+  .chart-wrap {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px 0;
+  }
+  svg.chart {
+    width: 100%;
+    height: 150px;
+    display: block;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    margin-top: 8px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    color: var(--fg-muted);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+  }
+  .sub-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-bottom: 12px;
+    padding-bottom: 4px;
+  }
+  .sub-tab {
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .sub-tab.active {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  .result-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+  .result-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.9rem;
+  }
+  .result-line:last-child { border-bottom: none; }
+  .export-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .day-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px;
+    margin-bottom: 10px;
+  }
+  .day-header {
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .supp-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px;
+    margin-bottom: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 4px;
+    z-index: 60;
+  }
+  .nav-item {
+    background: none;
+    border: none;
+    color: var(--fg-muted);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+  .nav-item.active {
+    color: var(--fg);
+    background: var(--card);
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+  .toast {
+    position: fixed;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: var(--accent-fg);
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    z-index: 100;
+    display: none;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+  }
+  @media print {
+    header, nav.bottom-nav, .dog-bar, .export-bar, button, .no-print { display: none !important; }
+    body { background: #fff !important; color: #000 !important; padding: 0; }
+    .card, .day-card { border: 1px solid #333 !important; background: #fff !important; color: #000 !important; break-inside: avoid; }
+    textarea, input { border: none !important; background: transparent !important; color: #000 !important; padding: 0 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast">Gespeichert!</div>
+
+<header>
+  <div class="brand">
+    <div class="app-icon" title="Schäfers Hunde">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 86C50 86 12 61 12 35C12 22 22 13 34 13C42 13 48 18 50 23C52 18 58 13 66 13C78 13 88 22 88 35C88 61 50 86 50 86Z"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Schäfers Hunde</h1>
+      <span>Version 5 · Hundemanagement</span>
+    </div>
+  </div>
+  <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">☀ Beige / Schwarz</button>
+</header>
+
+<div class="container">
+  <div class="dog-bar" id="dogBar"></div>
+
+  <!-- SEKTION 1: PROFIL & WACHSTUM -->
+  <div id="sec-profil" class="section active">
+    <div class="card">
+      <h2>
+        <span>Hundeprofil</span>
+        <button class="btn-outline btn-sm" onclick="addNewDog()">+ Neuer Hund</button>
+      </h2>
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="val" id="statWeight">– kg</div>
+          <div class="lbl">Aktuelles Gewicht</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="statHeight">– cm</div>
+          <div class="lbl">Schulterhöhe</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="statAge">–</div>
+          <div class="lbl">Alter</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>Name des Hundes</label>
+          <input type="text" id="dogName" onchange="saveProfile()">
+        </div>
+        <div>
+          <label>Rasse</label>
+          <input type="text" id="dogBreed" placeholder="z. B. Deutscher Schäferhund" onchange="saveProfile()">
+        </div>
+        <div>
+          <label>Geburtsdatum</label>
+          <input type="date" id="dogBirth" onchange="saveProfile()">
+        </div>
+        <div>
+          <label>Geschlecht & Status</label>
+          <select id="dogSex" onchange="saveProfile()">
+            <option value="intakt">Unkastriert (intakt)</option>
+            <option value="kastriert">Kastriert</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:4px;">
+        <button class="btn" onclick="saveProfile()">Profil speichern</button>
+        <button class="btn-outline" style="color:var(--danger);" onclick="deleteCurrentDog()">Löschen</button>
+      </div>
+    </div>
+
+    <!-- GEWICHT -->
+    <div class="card">
+      <h2>Gewichtsverlauf (kg)</h2>
+      <div class="grid-2">
+        <div>
+          <label>Datum</label>
+          <input type="date" id="weightDate">
+        </div>
+        <div>
+          <label>Gewicht in kg</label>
+          <input type="number" step="0.1" id="weightVal" placeholder="z. B. 28.5">
+        </div>
+      </div>
+      <button class="btn" onclick="addWeight()">Gewicht eintragen</button>
+      <div class="chart-wrap">
+        <svg id="weightChart" class="chart" viewBox="0 0 400 150"></svg>
+      </div>
+      <table>
+        <thead><tr><th>Datum</th><th>Gewicht</th><th>Diff.</th><th></th></tr></thead>
+        <tbody id="weightTable"></tbody>
+      </table>
+    </div>
+
+    <!-- SCHULTERHÖHE -->
+    <div class="card">
+      <h2>Schulterhöhe / Widerrist (cm)</h2>
+      <div class="grid-2">
+        <div>
+          <label>Datum</label>
+          <input type="date" id="heightDate">
+        </div>
+        <div>
+          <label>Schulterhöhe in cm</label>
+          <input type="number" step="0.5" id="heightVal" placeholder="z. B. 61.0">
+        </div>
+      </div>
+      <button class="btn" onclick="addHeight()">Schulterhöhe eintragen</button>
+      <div class="chart-wrap">
+        <svg id="heightChart" class="chart" viewBox="0 0 400 150"></svg>
+      </div>
+      <table>
+        <thead><tr><th>Datum</th><th>Höhe</th><th>Diff.</th><th></th></tr></thead>
+        <tbody id="heightTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SEKTION 2: WOCHENPLAN & EXPORT -->
+  <div id="sec-plan" class="section">
+    <div class="card">
+      <h2>
+        <span>Wochenplan (<span id="planDogTitle"></span>)</span>
+        <button class="btn-outline btn-sm no-print" onclick="resetWeekPlan()">Vorlage laden</button>
+      </h2>
+      <div id="weekPlanList"></div>
+
+      <div class="export-bar no-print">
+        <button class="btn" onclick="exportPlanTxt()">📄 Als Text (.txt) speichern</button>
+        <button class="btn" onclick="exportPlanCsv()">📊 Als Excel (.csv) speichern</button>
+        <button class="btn-outline" onclick="copyPlanClipboard()">📋 In Zwischenablage</button>
+        <button class="btn-outline" onclick="window.print()">🖨️ Drucken / als PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEKTION 3: ALLE RECHNER -->
+  <div id="sec-rechner" class="section">
+    <div class="card">
+      <h2>Hunde-Rechner</h2>
+      <div class="sub-tabs">
+        <button class="sub-tab active" onclick="switchCalc('barf', this)">BARF & Futter</button>
+        <button class="sub-tab" onclick="switchCalc('kcal', this)">Kalorien (RER/MER)</button>
+        <button class="sub-tab" onclick="switchCalc('water', this)">Wasserbedarf</button>
+        <button class="sub-tab" onclick="switchCalc('heat', this)">Läufigkeit & Geburt</button>
+        <button class="sub-tab" onclick="switchCalc('age', this)">Hundejahre</button>
+        <button class="sub-tab" onclick="switchCalc('choco', this)">Schoko-Check</button>
+      </div>
+
+      <!-- BARF -->
+      <div id="calc-barf" class="calc-pane">
+        <div class="grid-2">
+          <div>
+            <label>Hundegewicht (kg)</label>
+            <input type="number" step="0.1" id="barfWeight" oninput="calcBarf()">
+          </div>
+          <div>
+            <label>Futtermenge (% des Körpergewichts)</label>
+            <select id="barfPercent" onchange="calcBarf()">
+              <option value="2.0">2,0 % (Ruhig / Diät / Senior)</option>
+              <option value="2.5" selected>2,5 % (Normal aktiv, Adult)</option>
+              <option value="3.0">3,0 % (Sehr aktiv / Sport)</option>
+              <option value="4.0">4,0 % (Junghund)</option>
+              <option value="5.5">5,5 % (Welpe)</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box" id="barfResult"></div>
+      </div>
+
+      <!-- KALORIEN -->
+      <div id="calc-kcal" class="calc-pane" style="display:none;">
+        <div class="grid-2">
+          <div>
+            <label>Hundegewicht (kg)</label>
+            <input type="number" step="0.1" id="kcalWeight" oninput="calcKcal()">
+          </div>
+          <div>
+            <label>Aktivitäts-Faktor</label>
+            <select id="kcalFactor" onchange="calcKcal()">
+              <option value="1.2">1,2 – Abnehmen / Wenig Bewegung</option>
+              <option value="1.4">1,4 – Kastriert, normal aktiv</option>
+              <option value="1.6" selected>1,6 – Unkastriert, normal aktiv</option>
+              <option value="2.0">2,0 – Sehr aktiv / Arbeitshund</option>
+              <option value="2.5">2,5 – Welpe / Wachstum</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box" id="kcalResult"></div>
+      </div>
+
+      <!-- WASSER -->
+      <div id="calc-water" class="calc-pane" style="display:none;">
+        <div class="grid-2">
+          <div>
+            <label>Hundegewicht (kg)</label>
+            <input type="number" step="0.1" id="waterWeight" oninput="calcWater()">
+          </div>
+          <div>
+            <label>Fütterungsart / Wetter</label>
+            <select id="waterType" onchange="calcWater()">
+              <option value="60" selected>Trockenfutter (ca. 60 ml / kg)</option>
+              <option value="35">Nassfutter / BARF (ca. 35 ml / kg)</option>
+              <option value="85">Sommerhitze / Sport (ca. 85 ml / kg)</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box" id="waterResult"></div>
+      </div>
+
+      <!-- LÄUFIGKEIT & TRÄCHTIGKEIT -->
+      <div id="calc-heat" class="calc-pane" style="display:none;">
+        <div class="grid-2">
+          <div>
+            <label>1. Tag der Läufigkeit (Blutungsbeginn)</label>
+            <input type="date" id="heatStart" onchange="calcHeat()">
+          </div>
+          <div>
+            <label>Zykluslänge (Monate)</label>
+            <input type="number" value="6" min="4" max="12" id="heatCycle" onchange="calcHeat()">
+          </div>
+        </div>
+        <div class="result-box" id="heatResult"></div>
+      </div>
+
+      <!-- HUNDEJAHRE -->
+      <div id="calc-age" class="calc-pane" style="display:none;">
+        <div class="grid-2">
+          <div>
+            <label>Alter in Jahren</label>
+            <input type="number" step="0.5" value="3" id="ageYears" oninput="calcDogYears()">
+          </div>
+          <div>
+            <label>Größenklasse</label>
+            <select id="ageSize" onchange="calcDogYears()">
+              <option value="small">Klein (unter 10 kg)</option>
+              <option value="medium">Mittel (10 – 25 kg)</option>
+              <option value="large" selected>Groß (25 – 45 kg, z. B. Schäferhund)</option>
+              <option value="giant">Riese (über 45 kg)</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box" id="ageResult"></div>
+      </div>
+
+      <!-- SCHOKO CHECK -->
+      <div id="calc-choco" class="calc-pane" style="display:none;">
+        <div class="grid-2">
+          <div>
+            <label>Hundegewicht (kg)</label>
+            <input type="number" step="0.1" id="chocoWeight" oninput="calcChoco()">
+          </div>
+          <div>
+            <label>Schokoladensorte</label>
+            <select id="chocoType" onchange="calcChoco()">
+              <option value="0.2">Weiße Schokolade (~0,2 mg/g)</option>
+              <option value="2.0" selected>Vollmilchschokolade (~2,0 mg/g)</option>
+              <option value="5.5">Zartbitterschokolade (~5,5 mg/g)</option>
+              <option value="15.0">Blockschokolade / Backkakao (~15 mg/g)</option>
+            </select>
+          </div>
+        </div>
+        <label>Gefressene Menge (Gramm)</label>
+        <input type="number" value="50" id="chocoGrams" oninput="calcChoco()">
+        <div class="result-box" id="chocoResult"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEKTION 4: ZUSÄTZE -->
+  <div id="sec-zusaetze" class="section">
+    <div class="card">
+      <h2>Futter- & Pflegezusätze</h2>
+      <p style="font-size:0.84rem; color:var(--fg-muted); margin-bottom:12px;">
+        Automatische Tagesdosierung berechnet für <strong id="suppDogInfo">deinen Hund</strong>:
+      </p>
+      <div id="suppList"></div>
+
+      <h2 style="margin-top:18px;">Eigenen Zusatz speichern</h2>
+      <div class="grid-2">
+        <div>
+          <label>Name des Zusatzes</label>
+          <input type="text" id="newSuppName" placeholder="z. B. Kollagenpulver">
+        </div>
+        <div>
+          <label>Dosis pro 10 kg Körpergewicht</label>
+          <input type="number" step="0.1" id="newSuppDose" placeholder="z. B. 2.5">
+        </div>
+        <div>
+          <label>Einheit</label>
+          <select id="newSuppUnit">
+            <option value="g">Gramm (g)</option>
+            <option value="ml">Milliliter (ml)</option>
+            <option value="Tropfen">Tropfen</option>
+            <option value="Tabletten">Tabletten</option>
+          </select>
+        </div>
+        <div>
+          <label>Hinweis / Zweck</label>
+          <input type="text" id="newSuppNote" placeholder="z. B. Gelenke & Sehnen">
+        </div>
+      </div>
+      <button class="btn" onclick="addCustomSupp()">Zusatz hinzufügen</button>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="switchSection('profil', this)">
+    <span>🐕</span><span>Profil & Maße</span>
+  </button>
+  <button class="nav-item" onclick="switchSection('plan', this)">
+    <span>📅</span><span>Wochenplan</span>
+  </button>
+  <button class="nav-item" onclick="switchSection('rechner', this)">
+    <span>🧮</span><span>Rechner</span>
+  </button>
+  <button class="nav-item" onclick="switchSection('zusaetze', this)">
+    <span>🌿</span><span>Zusätze</span>
+  </button>
+</nav>
+
+<script>
+const DAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+
+const DEFAULT_SUPPS = [
+  { id: "s1", name: "Lachsöl", dosePer10kg: 2.5, unit: "ml", note: "Omega-3 für Haut, Fell & Immunsystem" },
+  { id: "s2", name: "Grünlippmuschelpulver", dosePer10kg: 0.5, unit: "g", note: "Gelenke, Knorpel & Bindegewebe" },
+  { id: "s3", name: "Seealgenmehl", dosePer10kg: 0.3, unit: "g", note: "Natürliche Jodversorgung (Schilddrüse)" },
+  { id: "s4", name: "Bierhefe", dosePer10kg: 1.0, unit: "g", note: "B-Vitamine, Fellwechsel & Zeckenschutz" },
+  { id: "s5", name: "Hagebuttenpulver", dosePer10kg: 1.5, unit: "g", note: "Vitamin C & Abwehrkräfte" },
+  { id: "s6", name: "Eierschalenpulver", dosePer10kg: 1.5, unit: "g", note: "Calcium-Ausgleich bei knochenfreier Fütterung" },
+  { id: "s7", name: "Flohsamenschalen (eingeweicht)", dosePer10kg: 1.0, unit: "g", note: "Magen-Darm-Flora & Verdauung" },
+  { id: "s8", name: "Kokosöl", dosePer10kg: 2.0, unit: "g", note: "Fellpflege & natürliche Parasitenabwehr" }
+];
+
+let state = {
+  theme: "dark",
+  activeDogId: "dog1",
+  dogs: [
+    {
+      id: "dog1",
+      name: "Rex",
+      breed: "Deutscher Schäferhund",
+      birth: "2023-05-15",
+      sex: "intakt",
+      weights: [
+        { date: "2026-09-01", val: 31.2 },
+        { date: "2026-10-15", val: 32.0 },
+        { date: "2026-12-01", val: 32.5 }
+      ],
+      heights: [
+        { date: "2026-09-01", val: 62.0 },
+        { date: "2026-12-01", val: 63.0 }
+      ],
+      plan: {
+        Montag: "Morgens: 400g Rind + Gemüse | Nachmittags: Fährtenarbeit (45 Min) | Abends: 400g Pansen + Lachsöl",
+        Dienstag: "Morgens: 400g Geflügel + Obst | Nachmittags: Unterordnung & Apport | Abends: 400g Hühnerhälse",
+        Mittwoch: "Morgens: 400g Rind + Innereien | Nachmittags: Freilauf Wald | Abends: 400g Fleischmix + Grünlippmuschel",
+        Donnerstag: "Morgens: 400g Fisch + Gemüse | Nachmittags: Suchspiele | Abends: 400g Blättermagen",
+        Freitag: "Morgens: 400g Rind + Hüttenkäse | Nachmittags: Hundeschule / Platz | Abends: 400g Fleisch + Kräuter",
+        Samstag: "Morgens: 400g Lamm + Gemüse | Nachmittags: Lange Wanderung | Abends: 400g Kalbsbrustbein",
+        Sonntag: "Morgens: 400g Geflügel + Ei | Nachmittags: Ruhetag & Fellpflege | Abends: 400g Rind + Lachsöl"
+      }
+    }
+  ],
+  supps: JSON.parse(JSON.stringify(DEFAULT_SUPPS))
+};
+
+function loadState() {
+  const saved = localStorage.getItem("schaefers_hunde_v5");
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      state = Object.assign(state, parsed);
+    } catch (e) {}
+  }
+  document.documentElement.setAttribute("data-theme", state.theme);
+  updateThemeButton();
+}
+
+function saveState(showMsg = false) {
+  localStorage.setItem("schaefers_hunde_v5", JSON.stringify(state));
+  if (showMsg) showToast("Gespeichert ✓");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2200);
+}
+
+function toggleTheme() {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  updateThemeButton();
+  saveState();
+  renderAll();
+}
+
+function updateThemeButton() {
+  const btn = document.getElementById("themeToggle");
+  btn.textContent = state.theme === "dark" ? "☀ Beige Modus" : "🌙 Schwarz Modus";
+}
+
+function getDog() {
+  return state.dogs.find(d => d.id === state.activeDogId) || state.dogs[0];
+}
+
+function getLatestWeight(dog) {
+  if (!dog.weights || dog.weights.length === 0) return 25;
+  const sorted = [...dog.weights].sort((a, b) => a.date.localeCompare(b.date));
+  return sorted[sorted.length - 1].val;
+}
+
+function getLatestHeight(dog) {
+  if (!dog.heights || dog.heights.length === 0) return null;
+  const sorted = [...dog.heights].sort((a, b) => a.date.localeCompare(b.date));
+  return sorted[sorted.length - 1].val;
+}
+
+function renderDogBar() {
+  const bar = document.getElementById("dogBar");
+  bar.innerHTML = state.dogs.map(d =>
+    `<button class="dog-pill ${d.id === state.activeDogId ? 'active' : ''}" onclick="selectDog('${d.id}')">🐾 ${escapeHtml(d.name)}</button>`
+  ).join("");
+}
+
+function selectDog(id) {
+  state.activeDogId = id;
+  saveState();
+  renderAll();
+}
+
+function addNewDog() {
+  const name = prompt("Name des neuen Hundes:");
+  if (!name || !name.trim()) return;
+  const id = "dog_" + Date.now();
+  const emptyPlan = {};
+  DAYS.forEach(d => emptyPlan[d] = "");
+  state.dogs.push({
+    id,
+    name: name.trim(),
+    breed: "",
+    birth: "",
+    sex: "intakt",
+    weights: [],
+    heights: [],
+    plan: emptyPlan
+  });
+  state.activeDogId = id;
+  saveState(true);
+  renderAll();
+}
+
+function deleteCurrentDog() {
+  if (state.dogs.length <= 1) {
+    alert("Mindestens ein Hundeprofil muss vorhanden bleiben.");
+    return;
+  }
+  const dog = getDog();
+  if (!confirm(`Hundeprofil "${dog.name}" wirklich löschen?`)) return;
+  state.dogs = state.dogs.filter(d => d.id !== dog.id);
+  state.activeDogId = state.dogs[0].id;
+  saveState(true);
+  renderAll();
+}
+
+function saveProfile() {
+  const dog = getDog();
+  dog.name = document.getElementById("dogName").value.trim() || "Hund";
+  dog.breed = document.getElementById("dogBreed").value.trim();
+  dog.birth = document.getElementById("dogBirth").value;
+  dog.sex = document.getElementById("dogSex").value;
+  saveState(true);
+  renderAll();
+}
+
+function calcAgeText(birthStr) {
+  if (!birthStr) return "–";
+  const b = new Date(birthStr);
+  const now = new Date();
+  let months = (now.getFullYear() - b.getFullYear()) * 12 + (now.getMonth() - b.getMonth());
+  if (months < 0) return "–";
+  const y = Math.floor(months / 12);
+  const m = months % 12;
+  if (y === 0) return `${m} Mon.`;
+  return `${y} J. ${m} M.`;
+}
+
+function renderProfile() {
+  const dog = getDog();
+  document.getElementById("dogName").value = dog.name;
+  document.getElementById("dogBreed").value = dog.breed || "";
+  document.getElementById("dogBirth").value = dog.birth || "";
+  document.getElementById("dogSex").value = dog.sex || "intakt";
+
+  const w = dog.weights.length ? getLatestWeight(dog).toFixed(1) + " kg" : "– kg";
+  const h = getLatestHeight(dog) ? getLatestHeight(dog).toFixed(1) + " cm" : "– cm";
+  document.getElementById("statWeight").textContent = w;
+  document.getElementById("statHeight").textContent = h;
+  document.getElementById("statAge").textContent = calcAgeText(dog.birth);
+
+  const today = new Date().toISOString().split("T")[0];
+  if (!document.getElementById("weightDate").value) document.getElementById("weightDate").value = today;
+  if (!document.getElementById("heightDate").value) document.getElementById("heightDate").value = today;
+
+  renderMeasurements("weights", "weightTable", "weightChart", "kg");
+  renderMeasurements("heights", "heightTable", "heightChart", "cm");
+}
+
+function addWeight() {
+  const date = document.getElementById("weightDate").value;
+  const val = parseFloat(document.getElementById("weightVal").value);
+  if (!date || isNaN(val) || val <= 0) return alert("Bitte Datum und gültiges Gewicht eingeben.");
+  const dog = getDog();
+  dog.weights.push({ date, val });
+  document.getElementById("weightVal").value = "";
+  saveState(true);
+  renderAll();
+}
+
+function addHeight() {
+  const date = document.getElementById("heightDate").value;
+  const val = parseFloat(document.getElementById("heightVal").value);
+  if (!date || isNaN(val) || val <= 0) return alert("Bitte Datum und gültige Schulterhöhe eingeben.");
+  const dog = getDog();
+  dog.heights.push({ date, val });
+  document.getElementById("heightVal").value = "";
+  saveState(true);
+  renderAll();
+}
+
+function deleteMeasurement(key, idx) {
+  const dog = getDog();
+  dog[key].sort((a, b) => a.date.localeCompare(b.date));
+  dog[key].splice(idx, 1);
+  saveState(true);
+  renderAll();
+}
+
+function renderMeasurements(key, tableId, chartId, unit) {
+  const dog = getDog();
+  const list = [...(dog[key] || [])].sort((a, b) => a.date.localeCompare(b.date));
+  const tbody = document.getElementById(tableId);
+  tbody.innerHTML = list.map((item, i) => {
+    let diffStr = "–";
+    if (i > 0) {
+      const diff = item.val - list[i - 1].val;
+      diffStr = (diff >= 0 ? "+" : "") + diff.toFixed(1) + " " + unit;
+    }
+    return `<tr>
+      <td>${item.date}</td>
+      <td><strong>${item.val.toFixed(1)} ${unit}</strong></td>
+      <td>${diffStr}</td>
+      <td style="text-align:right;"><button class="btn-outline btn-sm" onclick="deleteMeasurement('${key}', ${i})">✕</button></td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="4" style="color:var(--fg-muted);">Noch keine Einträge vorhanden.</td></tr>`;
+
+  drawChart(chartId, list, unit);
+}
+
+function drawChart(svgId, list, unit) {
+  const svg = document.getElementById(svgId);
+  const fg = state.theme === "dark" ? "#F3ECE0" : "#111111";
+  const muted = state.theme === "dark" ? "rgba(243,236,224,0.25)" : "rgba(17,17,17,0.2)";
+
+  if (list.length === 0) {
+    svg.innerHTML = `<text x="200" y="80" text-anchor="middle" fill="${fg}" font-size="13">Noch keine Messdaten für das Diagramm</text>`;
+    return;
+  }
+
+  const padX = 38, padY = 24, w = 400 - padX * 2, h = 150 - padY * 2;
+  const vals = list.map(d => d.val);
+  let min = Math.min(...vals);
+  let max = Math.max(...vals);
+  if (min === max) { min -= 1; max += 1; }
+
+  const pts = list.map((d, i) => {
+    const x = list.length === 1 ? padX + w / 2 : padX + (i / (list.length - 1)) * w;
+    const y = padY + h - ((d.val - min) / (max - min)) * h;
+    return { x, y, val: d.val, date: d.date.slice(5) };
+  });
+
+  let grid = `
+    <line x1="${padX}" y1="${padY}" x2="${400 - padX}" y2="${padY}" stroke="${muted}" stroke-dasharray="3,3"/>
+    <line x1="${padX}" y1="${padY + h}" x2="${400 - padX}" y2="${padY + h}" stroke="${muted}"/>
+    <text x="${padX - 6}" y="${padY + 4}" text-anchor="end" fill="${fg}" font-size="10">${max.toFixed(1)}</text>
+    <text x="${padX - 6}" y="${padY + h + 4}" text-anchor="end" fill="${fg}" font-size="10">${min.toFixed(1)}</text>
+  `;
+
+  const poly = pts.map(p => `${p.x},${p.y}`).join(" ");
+  const line = pts.length > 1 ? `<polyline fill="none" stroke="${fg}" stroke-width="2.5" points="${poly}"/>` : "";
+  const dots = pts.map(p => `
+    <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="${fg}"/>
+    <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" fill="${fg}" font-size="10" font-weight="bold">${p.val}</text>
+    <text x="${p.x}" y="${padY + h + 15}" text-anchor="middle" fill="${fg}" font-size="9">${p.date}</text>
+  `).join("");
+
+  svg.innerHTML = grid + line + dots;
+}
+
+function renderWeekPlan() {
+  const dog = getDog();
+  document.getElementById("planDogTitle").textContent = dog.name;
+  const container = document.getElementById("weekPlanList");
+  container.innerHTML = DAYS.map(day => `
+    <div class="day-card">
+      <div class="day-header"><span>${day}</span></div>
+      <textarea rows="2" placeholder="Fütterung, Training, Pflege für ${day}..." oninput="updateDayPlan('${day}', this.value)">${escapeHtml(dog.plan[day] || "")}</textarea>
+    </div>
+  `).join("");
+}
+
+function updateDayPlan(day, val) {
+  const dog = getDog();
+  dog.plan[day] = val;
+  saveState();
+}
+
+function resetWeekPlan() {
+  if (!confirm("Aktuellen Wochenplan mit Standard-Vorlage überschreiben?")) return;
+  const dog = getDog();
+  dog.plan = {
+    Montag: "Morgens: Futter + Lachsöl | Nachmittags: Fährte / Nasenarbeit | Abends: Futter",
+    Dienstag: "Morgens: Futter + Grünlippmuschel | Nachmittags: Unterordnung | Abends: Futter",
+    Mittwoch: "Morgens: Futter | Nachmittags: Langer Spaziergang | Abends: Futter + Seealgenmehl",
+    Donnerstag: "Morgens: Futter + Bierhefe | Nachmittags: Apportieren | Abends: Futter",
+    Freitag: "Morgens: Futter | Nachmittags: Hundeplatz / Sozialkontakt | Abends: Futter + Hagebutte",
+    Samstag: "Morgens: Futter | Nachmittags: Ausflug / Wanderung | Abends: Futter",
+    Sonntag: "Morgens: Futter | Nachmittags: Ruhetag & Fell-/Krallenpflege | Abends: Futter"
+  };
+  saveState(true);
+  renderWeekPlan();
+}
+
+function buildPlanText() {
+  const dog = getDog();
+  let txt = `SCHÄFERS HUNDE - WOCHENPLAN
+`;
+  txt += `Hund: ${dog.name} (${dog.breed || "Rasse n.a."}) | Gewicht: ${getLatestWeight(dog)} kg
+`;
+  txt += `Erstellt am: ${new Date().toLocaleDateString("de-DE")}
+`;
+  txt += `==================================================
+
+`;
+  DAYS.forEach(day => {
+    txt += `${day.toUpperCase()}:
+${dog.plan[day] || "- Kein Eintrag -"}
+
+`;
+  });
+  return txt;
+}
+
+function triggerDownload(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 150);
+  showToast("Export gestartet ✓");
+}
+
+function exportPlanTxt() {
+  const dog = getDog();
+  triggerDownload(`Wochenplan_${dog.name}.txt`, buildPlanText(), "text/plain;charset=utf-8");
+}
+
+function exportPlanCsv() {
+  const dog = getDog();
+  let csv = "﻿Wochentag;Planung
+";
+  DAYS.forEach(day => {
+    const clean = (dog.plan[day] || "").replace(/"/g, '""').replace(/
+/g, " ");
+    csv += `"${day}";"${clean}"
+`;
+  });
+  triggerDownload(`Wochenplan_${dog.name}.csv`, csv, "text/csv;charset=utf-8");
+}
+
+function copyPlanClipboard() {
+  const txt = buildPlanText();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast("In Zwischenablage kopiert ✓"));
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast("In Zwischenablage kopiert ✓");
+  }
+}
+
+/* RECHNER LOGIK */
+function syncCalculatorWeights() {
+  const w = getLatestWeight(getDog());
+  ["barfWeight", "kcalWeight", "waterWeight", "chocoWeight"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && !el.dataset.edited) el.value = w;
+  });
+  calcBarf();
+  calcKcal();
+  calcWater();
+  calcDogYears();
+  calcChoco();
+}
+
+function switchCalc(name, btn) {
+  document.querySelectorAll(".calc-pane").forEach(p => p.style.display = "none");
+  document.getElementById("calc-" + name).style.display = "block";
+  document.querySelectorAll(".sub-tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function calcBarf() {
+  const w = parseFloat(document.getElementById("barfWeight").value) || 0;
+  const pct = parseFloat(document.getElementById("barfPercent").value) || 2.5;
+  const total = w * 1000 * (pct / 100);
+  const animal = total * 0.80;
+  const plant = total * 0.20;
+  const muscle = animal * 0.50;
+  const tripe = animal * 0.20;
+  const offal = animal * 0.15;
+  const bones = animal * 0.15;
+  const veg = plant * 0.75;
+  const fruit = plant * 0.25;
+
+  document.getElementById("barfResult").innerHTML = `
+    <div class="result-line"><span>Gesamtfuttermenge / Tag</span><strong>${Math.round(total)} g</strong></div>
+    <div class="result-line"><span>Muskelfleisch (40%)</span><strong>${Math.round(muscle)} g</strong></div>
+    <div class="result-line"><span>Pansen / Blättermagen (16%)</span><strong>${Math.round(tripe)} g</strong></div>
+    <div class="result-line"><span>Innereien (12%)</span><strong>${Math.round(offal)} g</strong></div>
+    <div class="result-line"><span>Rohe fleischige Knochen (12%)</span><strong>${Math.round(bones)} g</strong></div>
+    <div class="result-line"><span>Gemüse (15%)</span><strong>${Math.round(veg)} g</strong></div>
+    <div class="result-line"><span>Obst (5%)</span><strong>${Math.round(fruit)} g</strong></div>
+  `;
+}
+
+function calcKcal() {
+  const w = parseFloat(document.getElementById("kcalWeight").value) || 0;
+  const fac = parseFloat(document.getElementById("kcalFactor").value) || 1.6;
+  const rer = w > 0 ? 70 * Math.pow(w, 0.75) : 0;
+  const mer = rer * fac;
+  document.getElementById("kcalResult").innerHTML = `
+    <div class="result-line"><span>Grundumsatz (RER)</span><strong>${Math.round(rer)} kcal / Tag</strong></div>
+    <div class="result-line"><span>Gesamtbedarf (MER)</span><strong>${Math.round(mer)} kcal / Tag</strong></div>
+  `;
+}
+
+function calcWater() {
+  const w = parseFloat(document.getElementById("waterWeight").value) || 0;
+  const mlPerKg = parseFloat(document.getElementById("waterType").value) || 60;
+  const totalMl = w * mlPerKg;
+  document.getElementById("waterResult").innerHTML = `
+    <div class="result-line"><span>Empfohlene Trinkmenge</span><strong>${Math.round(totalMl)} ml (${(totalMl/1000).toFixed(2)} L)</strong></div>
+  `;
+}
+
+function calcHeat() {
+  const startStr = document.getElementById("heatStart").value;
+  const cycleMonths = parseInt(document.getElementById("heatCycle").value) || 6;
+  if (!startStr) {
+    document.getElementById("heatResult").innerHTML = `<div style="color:var(--fg-muted); font-size:0.86rem;">Bitte den ersten Tag der Läufigkeit auswählen.</div>`;
+    return;
+  }
+  const start = new Date(startStr);
+  const addDays = (d, days) => {
+    const copy = new Date(d);
+    copy.setDate(copy.getDate() + days);
+    return copy.toLocaleDateString("de-DE");
+  };
+  const nextHeat = new Date(start);
+  nextHeat.setMonth(nextHeat.getMonth() + cycleMonths);
+
+  document.getElementById("heatResult").innerHTML = `
+    <div class="result-line"><span>Stehtage (Deckzeitpunkt ca. Tag 11–15)</span><strong>${addDays(start, 10)} – ${addDays(start, 14)}</strong></div>
+    <div class="result-line"><span>Voraussichtlicher Geburtstermin (ab Tag 12 + 63 Tage)</span><strong>ca. ${addDays(start, 75)}</strong></div>
+    <div class="result-line"><span>Nächste Läufigkeit (ca.)</span><strong>${nextHeat.toLocaleDateString("de-DE")}</strong></div>
+  `;
+}
+
+function calcDogYears() {
+  const age = parseFloat(document.getElementById("ageYears").value) || 0;
+  const size = document.getElementById("ageSize").value;
+  const rates = { small: 4, medium: 5, large: 6, giant: 7.5 };
+  let human = 0;
+  if (age <= 1) human = age * 15;
+  else if (age <= 2) human = 15 + (age - 1) * 9;
+  else human = 24 + (age - 2) * rates[size];
+
+  document.getElementById("ageResult").innerHTML = `
+    <div class="result-line"><span>Umgerechnet in Menschenjahre</span><strong>ca. ${Math.round(human)} Jahre</strong></div>
+  `;
+}
+
+function calcChoco() {
+  const w = parseFloat(document.getElementById("chocoWeight").value) || 1;
+  const mgPerG = parseFloat(document.getElementById("chocoType").value) || 2.0;
+  const grams = parseFloat(document.getElementById("chocoGrams").value) || 0;
+  const totalMg = grams * mgPerG;
+  const dosePerKg = totalMg / w;
+
+  let status = "Geringes Risiko (beobachten)";
+  if (dosePerKg >= 60) status = "🚨 LEBENSGEFAHR – Sofort zum Tierarzt!";
+  else if (dosePerKg >= 20) status = "⚠️ VERGIFTUNG – Tierarzt kontaktieren!";
+
+  document.getElementById("chocoResult").innerHTML = `
+    <div class="result-line"><span>Aufgenommenes Theobromin</span><strong>${totalMg.toFixed(1)} mg (${dosePerKg.toFixed(1)} mg/kg)</strong></div>
+    <div class="result-line"><span>Einschätzung</span><strong>${status}</strong></div>
+  `;
+}
+
+/* ZUSÄTZE */
+function renderSupps() {
+  const dog = getDog();
+  const w = getLatestWeight(dog);
+  document.getElementById("suppDogInfo").textContent = `${dog.name} (${w} kg)`;
+
+  const list = document.getElementById("suppList");
+  list.innerHTML = state.supps.map((s, idx) => {
+    const calcDose = ((w / 10) * s.dosePer10kg).toFixed(1);
+    return `
+      <div class="supp-item">
+        <div>
+          <strong>${escapeHtml(s.name)}</strong>
+          <div style="font-size:0.8rem; color:var(--fg-muted);">${escapeHtml(s.note)}</div>
+          <div style="font-size:0.75rem; color:var(--fg-muted);">Basis: ${s.dosePer10kg} ${s.unit} pro 10 kg</div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <div style="font-size:1.05rem; font-weight:700;">${calcDose} ${escapeHtml(s.unit)}</div>
+          <div style="font-size:0.72rem; color:var(--fg-muted);">pro Tag</div>
+          ${s.custom ? `<button class="btn-outline btn-sm" style="margin-top:4px;" onclick="deleteSupp(${idx})">✕</button>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function addCustomSupp() {
+  const name = document.getElementById("newSuppName").value.trim();
+  const dose = parseFloat(document.getElementById("newSuppDose").value);
+  const unit = document.getElementById("newSuppUnit").value;
+  const note = document.getElementById("newSuppNote").value.trim() || "Individueller Zusatz";
+
+  if (!name || isNaN(dose) || dose <= 0) return alert("Bitte Name und gültige Dosis eingeben.");
+  state.supps.push({ id: "c_" + Date.now(), name, dosePer10kg: dose, unit, note, custom: true });
+  document.getElementById("newSuppName").value = "";
+  document.getElementById("newSuppDose").value = "";
+  document.getElementById("newSuppNote").value = "";
+  saveState(true);
+  renderSupps();
+}
+
+function deleteSupp(idx) {
+  state.supps.splice(idx, 1);
+  saveState(true);
+  renderSupps();
+}
+
+function switchSection(sec, btn) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.getElementById("sec-" + sec).classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function renderAll() {
+  renderDogBar();
+  renderProfile();
+  renderWeekPlan();
+  syncCalculatorWeights();
+  calcHeat();
+  renderSupps();
+}
+
+loadState();
+renderAll();
+</script>
+</body>
+</html>
